@@ -400,7 +400,7 @@ int CLuaFileDefs::fileExists(lua_State* luaVM)
             SString strAbsPath;
 
             CResource* pThisResource = pLuaMain->GetResource();
-                CResource* pResource = pThisResource;
+            CResource* pResource = pThisResource;
             if (CResourceManager::ParseResourcePathInput(strInputPath, pResource, &strAbsPath))
             {
                 CheckCanAccessOtherResourceFile(argStream, pThisResource, pResource, strAbsPath);
@@ -410,18 +410,18 @@ int CLuaFileDefs::fileExists(lua_State* luaVM)
                     // Does file exist?
                     bool bResult = FileExists(strAbsPath);
                     lua_pushboolean(luaVM, bResult);
-                        return 1;
-                    }
-                    else
-                    {
-                        m_pScriptDebugging->LogCustom(luaVM, argStream.GetFullErrorMessage());
-                        lua_pushboolean(luaVM, false);
-                        return 1;
-                    }
+                    return 1;
+                }
+                else
+                {
+                    m_pScriptDebugging->LogCustom(luaVM, argStream.GetFullErrorMessage());
+                    lua_pushboolean(luaVM, false);
+                    return 1;
                 }
             }
         }
-        else
+    }
+    else
         m_pScriptDebugging->LogCustom(luaVM, argStream.GetFullErrorMessage());
 
     // Failed
